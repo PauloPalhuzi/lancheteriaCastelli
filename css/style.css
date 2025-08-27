@@ -1,0 +1,489 @@
+/* ============ RESET/BASE ============ */
+* { box-sizing: border-box }
+html, body { height: 100% }
+body {
+  margin: 0;
+  font-family: "Lato", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #1f2937;
+  background: #fafafa;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; display: block }
+.container { max-width: 1200px; margin: 0 auto; padding: 16px }
+.container-area { display: block }
+a { text-decoration: none; color: inherit }
+
+/* ============ HEADER / NAV ============ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+.menu-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+}
+.logo { display: flex; align-items: center; gap: 10px }
+.logo-text { font-weight: 900; letter-spacing: .3px }
+.logo img { height: 40px; width: auto }
+
+.menu ul { display: flex; gap: 16px; list-style: none; margin: 0; padding: 0 }
+.menu a {
+  color: #374151;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.menu a.active { color: #111; background: #fde68a }
+
+.container-menu-mobile { display: none; align-items: center; gap: 12px; position: relative }
+.menu_hamburger { cursor: pointer; display: inline-flex; align-items: center }
+.menu_hamburger input { display: none }
+.menu_hamburger .line {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #111;
+  border-radius: 2px;
+  position: relative;
+}
+.menu_hamburger .line-main { box-shadow: 0 6px 0 #111, 0 -6px 0 #111 }
+
+/* carrinho/badge */
+.menu-openner {
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.menu-openner i { font-size: 20px; color: #ffb703 }
+.menu-openner span {
+  background: #e11d48;
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  transition: .2s;
+}
+
+/* ============ HERO (index) ============ */
+.hero { background: linear-gradient(135deg, #fff7ed, #fef3c7) }
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 24px;
+  min-height: 52vh;
+}
+.hero-copy h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 44px) }
+.hero-copy p { color: #4b5563; margin: 0 0 16px }
+.btn { display: inline-block; padding: 12px 16px; border-radius: 12px; font-weight: 900 }
+.btn-primary {
+  background: #ffb703;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(255,183,3,.25);
+}
+.plate {
+  width: 100%;
+  height: 260px;
+  border-radius: 24px;
+  background: radial-gradient(circle at 30% 30%, #ffe082, #ffcc80 40%, #ffb74d 70%, #ffa726);
+  box-shadow: 0 20px 40px rgba(0,0,0,.15);
+}
+
+/* ============ LISTA DE LANCHES (CARDS) ============ */
+.lanche-area {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.models { display: none }
+
+.lanche-item {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  transition: transform .2s, box-shadow .2s;
+}
+.lanche-item:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.08) }
+.lanche-item--img { display: flex; justify-content: center; align-items: center; margin-bottom: 12px }
+.lanche-item--img img { width: 180px; height: 180px; object-fit: contain }
+.lanche-item--price { color: #6b7280; font-weight: 700; margin-top: 8px }
+.lanche-item--name {
+  font-weight: 900;
+  margin: 6px 0 4px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.lanche-item--desc { color: #6b7280; font-size: .95rem; line-height: 1.4 }
+.lanche-item--add {
+  background: #ffb703;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px auto 0;
+  cursor: pointer;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(255,183,3,.35);
+}
+
+/* ============ ASIDE (CARRINHO) ============ */
+aside {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100dvh;
+  width: 380px;
+  background: #fff;
+  border-left: 1px solid #eee;
+  transform: translateX(100%);
+  transition: transform .25s ease;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+}
+aside.show { transform: translateX(0) }
+.cart--area { display: flex; flex-direction: column; height: 100% }
+.menu-closer { padding: 12px 12px 0 }
+.menu-closer i { font-size: 18px; color: #111; cursor: pointer }
+
+.cart--area h1 { margin: 8px 16px 0; font-size: 1.25rem }
+.cart { padding: 10px 16px; overflow: auto; flex: 1 }
+.cart--item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 6px;
+  border-bottom: 1px dashed #eee;
+}
+.cart--item img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px }
+.cart--item-nome { font-weight: 700; flex: 1 }
+.cart--item--qtarea { display: flex; align-items: center; gap: 8px }
+.cart--item-qtmenos, .cart--item-qtmais {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 900;
+}
+.cart--item--qt { min-width: 22px; text-align: center; font-weight: 700 }
+
+.cart--details {
+  border-top: 1px solid #eee;
+  padding: 12px 16px;
+  display: grid;
+  gap: 8px;
+}
+.cart--totalitem { display: flex; align-items: center; justify-content: space-between; color: #4b5563 }
+.cart--totalitem.big span:first-child { font-weight: 900; color: #111 }
+.cart--finalizar {
+  margin-top: 8px;
+  background: #16a34a;
+  color: #fff;
+  text-align: center;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(22,163,74,.25);
+}
+
+/* ============ MODAL DO LANCHE ============ */
+.lancheWindowArea {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  transition: opacity .2s;
+}
+.lancheWindowBody {
+  width: min(920px, 96vw);
+  max-height: 90dvh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 18px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 360px 1fr;
+}
+.lancheInfo--cancelMobileButton { display: none }
+.lancheBig img { width: 100%; height: auto }
+.lancheInfo h1 { margin: 0 0 6px }
+.lancheInfo--desc { color: #6b7280; margin-bottom: 12px }
+.lancheInfo--price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lancheInfo--qtarea { display: flex; align-items: center; gap: 8px }
+.lancheInfo--qtmenos, .lancheInfo--qtmais {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 900;
+}
+.lancheInfo--addButton, .lancheInfo--cancelButton {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lancheInfo--addButton { background: #ffb703; color: #fff }
+.lancheInfo--cancelButton { background: #f3f4f6 }
+
+/* ============ LOADER / SUCESSO ============ */
+.loader-content {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+.loader-content.display { display: flex }
+.loader-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid #ddd;
+  border-top-color: #ffb703;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg) } }
+
+.success.lancheWindowArea .lancheWindowBody.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px;
+  max-width: 420px;
+  width: 92vw;
+}
+.success-img { font-size: 48px; color: #16a34a }
+
+/* ============ FOOTER ============ */
+footer { padding: 24px; text-align: center; color: #6b7280 }
+
+/* ============ RESPONSIVIDADE ============ */
+@media (max-width: 1024px) {
+  .menu { display: none }
+  .container-menu-mobile { display: flex }
+  aside { width: 60vw }
+}
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr }
+  .lancheWindowBody { grid-template-columns: 1fr }
+  .lancheInfo--cancelMobileButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  aside { width: 100vw }
+  .cart--item img { width: 56px; height: 56px }
+  .menu-openner span {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+    top: -7px;
+    right: -7px;
+  }
+}
+@media (max-width: 480px) {
+  .container { padding: 10px }
+  .lanche-item--img img { width: 150px; height: 150px }
+  .menu-openner span {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    top: -6px;
+    right: -6px;
+  }
+}
+
+/* ============ EXTRAS (ACRÉSCIMOS) ============ */
+.lancheInfo--extrasBtn {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #ff9800;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.lancheInfo--extrasBtn:hover { background: #e68900 }
+
+.lancheInfo--extrasBox {
+  margin-top: 10px;
+  padding: 10px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.lancheInfo--extrasBox.hidden { display: none }
+.lancheInfo--extrasBox h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.extra-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.hero-image {
+  position: relative;   /* permite deslocar */
+  
+  /* Movimentação */
+  top: -265px;             /* positivo = desce | negativo = sobe */
+  left: 78px;            /* positivo = vai p/ direita | negativo = esquerda */
+  right: auto;          /* pode usar também p/ mover p/ esquerda */
+  bottom: auto;         /* pode usar também p/ mover p/ baixo */
+  
+  text-align: center;   /* centraliza se quiser */
+}
+
+.hero-image img {
+  max-width: 280px;     /* controla o tamanho */
+  width: 90%;           /* ocupa até o limite definido */
+  height: auto;         /* mantém proporção */
+  border-radius: 100px; /* bordas arredondadas (opcional) */
+}
+/* ================= ENTREGA / RETIRADA ================= */
+.delivery-options {
+  margin: 15px 0;
+  padding: 10px;
+  background: #f8f8f8;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.delivery-options h3 {
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.delivery-options label {
+  display: block;
+  margin-bottom: 5px;
+  cursor: pointer;
+}
+
+.endereco-fields {
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.endereco-fields input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+.cart--tipoEntrega {
+  margin: 15px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.cart--dadosEntrega {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cart--dadosEntrega.hidden {
+  display: none;
+}
+
+.cart--dadosEntrega input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.lancheInfo--extrasBox {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lancheInfo--extrasBox.hidden {
+  display: none;
+}
+
+.extra-item {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lancheInfo--extrasBtn {
+  margin-top: 10px;
+  padding: 6px 10px;
+  background: #ffcc00;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.hidden {
+  display: none;
+}
+.cart--dadosCliente {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}

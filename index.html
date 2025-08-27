@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lancheteria Castelli — Início</title>
+  <link rel="icon" href="./images/hamburguer.png" type="image/png">
+  <link rel="shortcut icon" href="./images/hamburguer.png" type="image/png">
+
+
+  <!-- Favicon e fontes -->
+  <link rel="shortcut icon" href="images/favicon.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css?family=Hepta+Slab:400,700|Lato:400,700&display=swap" rel="stylesheet">
+
+  <!-- Estilos globais -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!--
+    Ajuste pequeno pro menu mobile:
+    o nav.js alterna a classe "menu-opened".
+    Aqui garantimos que no mobile essa classe mostre o menu.
+  -->
+  <style>
+    @media (max-width:1024px){
+      nav .menu.menu-opened{
+        display:flex !important;
+        position:absolute;
+        top:70px; left:0; width:100%;
+        background:#fff; flex-direction:column;
+        box-shadow:0 2px 10px rgba(0,0,0,.1);
+        z-index:25;
+      }
+      nav .menu.menu-opened ul{
+        display:flex; flex-direction:column; padding:10px; gap:0;
+      }
+      nav .menu.menu-opened ul a{
+        display:block; padding:12px; color:#333; font-weight:700;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Navegação -->
+  <header class="header">
+    <div class="menu-area">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo.png" alt="Logo da Lanchonete" onerror="this.style.display='none'">
+          <span class="logo-text">Lancheteria Castelli</span>
+        </a>
+      </div>
+
+      <nav>
+        <div class="container-menu-mobile">
+          <!-- Botão do carrinho (badge atualiza pelo localStorage) -->
+          <div class="menuMobile-area">
+            <div class="menu-openner" title="Abrir carrinho">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span>0</span>
+            </div>
+          </div>
+
+          <!-- Botão hambúrguer -->
+          <label for="checkbox" class="menu_hamburger" title="Abrir menu">
+            <input type="checkbox" id="checkbox">
+            <span class="line line-main"></span>
+            <span class="line line-split"></span>
+          </label>
+        </div>
+
+        <!-- Menu desktop / mobile -->
+        <div class="menu">
+          <ul>
+            <a href="index.html" class="active"><li>Início</li></a>
+            <a href="menu.html"><li>Lanches</li></a>
+            <a href="#sobre.html"><li>Sobre</li></a>
+            <a href="#contato"><li>Contato</li></a>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+<!-- Hero -->
+<main class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1>Os melhores lanches da cidade</h1>
+      <p>Peça online com rapidez, veja o total e envie seu pedido direto no WhatsApp.</p>
+      <a class="btn btn-primary" href="menu.html">Ver cardápio</a>
+    </div>
+
+    <div class="hero-art">
+      <div class="plate"></div>
+
+      <!-- IMAGEM PERSONALIZÁVEL -->
+      <div class="hero-image">
+        <img src="images/3d.png" alt="Promoção Especial">
+      </div>
+    </div>
+  </div>
+</main>
+
+
+  <!-- Sobre -->
+  <section id="sobre" class="section container">
+    <h2>Sobre</h2>
+    <p>Atendimento rápido, ingredientes selecionados e aquele sabor de sempre. Aberto todos os dias.</p>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="section container">
+    <h2>Contato</h2>
+    <p>Fale com a gente pelo WhatsApp no botão do carrinho quando finalizar o pedido.</p>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <a href="#" target="_blank">© Developed by Paulo Palhuzi</a>
+  </footer>
+
+  <!-- Aside do carrinho (visual no index) -->
+  <aside>
+    <div class="cart--area">
+      <div class="menu-closer" title="Fechar carrinho"><i class="fa-solid fa-arrow-left"></i></div>
+      <h1>Seus Lanches</h1>
+
+      <!-- Lista do carrinho (no index não renderizamos itens; é só visual) -->
+      <div class="cart"></div>
+
+      <!-- Totais -->
+      <div class="cart--details">
+        <div class="cart--totalitem lanchesValor">
+          <span>Lanches</span><span>R$ --</span>
+        </div>
+        <div class="cart--totalitem entrega">
+          <span>Taxa de entrega</span><span>R$ --</span>
+        </div>
+        <div class="cart--totalitem total big">
+          <span>Total</span><span>R$ --</span>
+        </div>
+        <!-- No index, ao clicar direcionamos pro menu -->
+        <div class="cart--finalizar">Finalizar a compra</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Loader e feedback de sucesso (reutilizados no fluxo de compra) -->
+  <div class="loader-content"><div class="loader-circle"></div></div>
+  <div class="success lancheWindowArea">
+    <div class="lancheWindowBody success">
+      <div class="pedido-finalizado">
+        <i class="fa-solid fa-circle-check success-img"></i>
+        <h1>Seu pedido foi finalizado!</h1>
+      </div>
+      <span>Previsão de entrega: 30 minutos!</span>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/nav.js"></script>
+  <script>
+    /* ====== Index: pequenos comportamentos locais ====== */
+
+    // Atualiza badge do carrinho com base no que já existe no localStorage
+    const _saved = localStorage.getItem('lanche_cart');
+    const _cart = _saved ? JSON.parse(_saved) : [];
+    const openner = document.querySelector('.menu-openner span');
+    if (openner) openner.textContent = _cart.reduce((acc, i) => acc + (i.qtd || 0), 0);
+
+    // Abre/fecha aside do carrinho
+    document.querySelector('.menu-openner').addEventListener('click', () => {
+      document.querySelector('aside').style.left = 0;
+      document.querySelector('aside').classList.add('show');
+    });
+    document.querySelector('.menu-closer').addEventListener('click', () => {
+      document.querySelector('aside').style.left = '100vw';
+      document.querySelector('aside').classList.remove('show');
+    });
+
+    // No index, o botão "Finalizar" só leva ao cardápio
+    document.querySelector('.cart--finalizar').addEventListener('click', () => {
+      window.location.href = 'menu.html';
+    });
+  </script>
+</body>
+</html>

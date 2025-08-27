@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lancheteria Castelli — Início</title>
+  <link rel="icon" href="./images/hamburguer.png" type="image/png">
+  <link rel="shortcut icon" href="./images/hamburguer.png" type="image/png">
+</head>
+
+
+<!-- Favicon e fontes -->
+<link rel="shortcut icon" href="images/favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css?family=Hepta+Slab:400,700|Lato:400,700&display=swap" rel="stylesheet">
+
+<!-- Estilos globais -->
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Ícones -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Ajuste do menu mobile -->
+<style>
+  @media (max-width:1024px) {
+    nav .menu.menu-opened {
+      display: flex !important;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+      z-index: 25;
+    }
+
+    nav .menu.menu-opened ul {
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      gap: 0;
+    }
+
+    nav .menu.menu-opened ul a {
+      display: block;
+      padding: 12px;
+      color: #333;
+      font-weight: 700;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <!-- Loader global -->
+  <div class="loader-content">
+    <div class="loader-circle"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="menu-area">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo_lanche.png" alt="Logo da Lanchonete" onerror="this.style.display='none'">
+          <span class="logo-text">Lancheteria Castelli</span>
+        </a>
+      </div>
+
+      <nav>
+        <div class="container-menu-mobile">
+          <!-- Botão do carrinho -->
+          <div class="menuMobile-area">
+            <div class="menu-openner" title="Abrir carrinho">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span>0</span>
+            </div>
+          </div>
+
+          <!-- Botão hambúrguer -->
+          <label for="checkbox" class="menu_hamburger" title="Abrir menu">
+            <input type="checkbox" id="checkbox">
+            <span class="line line-main"></span>
+            <span class="line line-split"></span>
+          </label>
+        </div>
+
+        <!-- Menu -->
+        <div class="menu">
+          <ul>
+            <a href="index.html">
+              <li>Início</li>
+            </a>
+            <a href="menu.html" class="active">
+              <li>Lanches</li>
+            </a>
+            <a href="index.html#sobre">
+              <li>Sobre</li>
+            </a>
+            <a href="index.html#contato">
+              <li>Contato</li>
+            </a>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo -->
+  <div class="container">
+    <div class="container-area">
+
+      <!-- MODELOS -->
+      <div class="models" aria-hidden="true">
+        <!-- Card -->
+        <div class="lanche-item">
+          <a href="#">
+            <div class="lanche-item--img"><img src="" alt="lanche" /></div>
+            <div class="lanche-item--add">+</div>
+            <div class="lanche-item--price">R$ --</div>
+            <div class="lanche-item--name">--</div>
+            <div class="lanche-item--desc">--</div>
+          </a>
+        </div>
+
+        <!-- Item do carrinho -->
+        <div class="cart--item">
+          <img src="" alt="lanche no carrinho" />
+          <div class="cart--item-nome">--</div>
+          <div class="cart--item--qtarea">
+            <button class="cart--item-qtmenos" aria-label="Diminuir quantidade">-</button>
+            <div class="cart--item--qt">1</div>
+            <button class="cart--item-qtmais" aria-label="Aumentar quantidade">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de lanches -->
+      <main>
+        <div class="lanche-area"></div>
+      </main>
+
+      <!-- Carrinho -->
+      <aside>
+        <div class="cart--area">
+          <div class="menu-closer" title="Fechar carrinho"><i class="fa-solid fa-arrow-left"></i></div>
+          <h1>Seus Lanches</h1>
+
+          <div class="cart"></div>
+
+          <!-- Totais -->
+          <div class="cart--details">
+            <div class="cart--totalitem lanchesValor">
+              <span>Lanches</span><span>R$ --</span>
+            </div>
+            <div class="cart--totalitem entrega">
+              <span>Taxa de entrega</span><span>R$ --</span>
+            </div>
+            <div class="cart--totalitem total big">
+              <span>Total</span><span>R$ --</span>
+            </div>
+            <!-- Escolha do tipo de entrega -->
+            <div class="cart--tipoEntrega">
+              <h3>Como deseja receber?</h3>
+              <label>
+                <input type="radio" name="tipoEntrega" value="retirada" checked>
+                Retirada no balcão
+              </label>
+              <label>
+                <input type="radio" name="tipoEntrega" value="entrega">
+                Entrega em domicílio
+              </label>
+            </div>
+
+            <!-- Campos extras para nome e endereço (só aparecem se escolher entrega) -->
+            <div class="cart--dadosEntrega">
+              <input id="nomeCliente" placeholder="Seu nome" />
+            </div>
+
+            <div class="endereco-fields">
+              <input id="enderecoCliente" placeholder="Seu endereço" />
+            </div>
+
+
+            <!-- Finalizar -->
+            <div class="cart--finalizar">Finalizar a compra</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MODAL -->
+      <div class="lancheWindowArea">
+        <div class="lancheWindowBody modal">
+          <div class="lancheInfo--cancelMobileButton"><i class="fa-solid fa-arrow-left"></i></div>
+
+          <div class="lancheBig"><img src="" alt="lanche selecionado" /></div>
+
+          <div class="lancheInfo">
+            <h1>--</h1>
+            <div class="lancheInfo--desc">--</div>
+
+            <!-- Preço -->
+            <div class="lancheInfo--pricearea">
+              <div class="lancheInfo--sector">Preço</div>
+              <div class="lancheInfo--price">
+                <div class="lancheInfo--actualPrice">R$ --</div>
+                <div class="lancheInfo--qtarea">
+                  <button class="lancheInfo--qtmenos" aria-label="Diminuir quantidade">-</button>
+                  <div class="lancheInfo--qt">1</div>
+                  <button class="lancheInfo--qtmais" aria-label="Aumentar quantidade">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Acréscimos -->
+            <button type="button" class="lancheInfo--extrasBtn">
+              <i class="fa-solid fa-plus"></i> Adicionar acréscimos
+            </button>
+
+            <div class="lancheInfo--extrasBox hidden">
+              <h3>Acréscimos</h3>
+
+              <label class="extra-item"><input type="checkbox" data-nome="Bacon" data-valor="9.00"> Bacon (+ R$
+                9,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Cheddar" data-valor="8.00"> Cheddar (+ R$
+                8,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Catupiry" data-valor="8.00"> Catupiry (+ R$
+                8,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Ovo" data-valor="4.00"> Ovo (+ R$
+                4,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Calabresa" data-valor="6.00"> Calabresa (+ R$
+                6,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Batata Palha" data-valor="5.00"> Batata Palha
+                (+ R$ 5,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Hamburguer 110g" data-valor="9.00"> Hambúrguer
+                110g (+ R$ 9,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Hamburguer 150g" data-valor="10.00">
+                Hambúrguer 150g (+ R$ 10,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Frango desfiado" data-valor="9.00"> Frango
+                desfiado (+ R$ 9,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Frango pedaços" data-valor="9.00"> Frango em
+                pedaços (+ R$ 9,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Queijo Prato" data-valor="8.00"> Queijo Prato
+                (+ R$ 8,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Presunto" data-valor="4.00"> Presunto (+ R$
+                4,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Salsicha" data-valor="4.00"> Salsicha (+ R$
+                4,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Cebola" data-valor="4.00"> Cebola / Roxa (+ R$
+                4,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Alface" data-valor="2.00"> Alface (+ R$
+                2,00)</label>
+              <label class="extra-item"><input type="checkbox" data-nome="Tomate" data-valor="3.00"> Tomate (+ R$
+                3,00)</label>
+            </div>
+
+            <!-- Botões -->
+            <div class="lancheInfo--addButton">Adicionar ao carrinho</div>
+            <div class="lancheInfo--cancelButton">Cancelar</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sucesso -->
+      <div class="success lancheWindowArea">
+        <div class="lancheWindowBody success">
+          <div class="pedido-finalizado">
+            <i class="fa-solid fa-circle-check success-img"></i>
+            <h1>Seu pedido foi finalizado!</h1>
+          </div>
+          <span>Previsão de entrega: 30 minutos!</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Rodapé -->
+  <footer>
+    <a href="#" target="_blank">© Developed by Paulo Palhuzi</a>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/nav.js"></script>
+  <script src="js/geral.js"></script>
+  <script src="js/cart.js"></script>
+
+  <script>
+    // Resetar acréscimos ao abrir modal
+    const modalArea = document.querySelector('.lancheWindowArea');
+    const extrasBox = document.querySelector('.lancheInfo--extrasBox');
+
+    const resetExtras = () => {
+      if (!extrasBox) return;
+      extrasBox.classList.add('hidden');
+      extrasBox.querySelectorAll('input[type="checkbox"]').forEach(chk => chk.checked = false);
+    };
+
+    const mo = new MutationObserver(() => {
+      const visible = getComputedStyle(modalArea).display !== 'none';
+      if (visible) resetExtras();
+    });
+    mo.observe(modalArea, { attributes: true, attributeFilter: ['style', 'class'] });
+  </script>
+</body>
+
+</html>
